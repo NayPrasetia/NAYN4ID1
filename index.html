@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎉 Kejutan Ulang Tahun — Siti Nurjanah</title>
+  <meta name="description" content="Website kejutan ulang tahun untuk Siti Nurjanah dengan background video, animasi konfeti, dan musik." />
+  <link rel="preload" as="video" href="background.mp4" type="video/mp4" />
+  <style>
+    /* ====== Reset ringkas ====== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif; color: #fff; background: #0b0b10; overflow-x: hidden; }/* ====== Video Background ====== */
+.bg-wrap { position: fixed; inset: 0; z-index: -2; overflow: hidden; }
+#bg-video { position: absolute; min-width: 100%; min-height: 100%; width: auto; height: auto; top: 50%; left: 50%; transform: translate(-50%, -50%); object-fit: cover; filter: brightness(0.55) saturate(1.1); }
+
+/* Overlay gradient lembut agar teks terbaca */
+.overlay { position: fixed; inset: 0; z-index: -1; background: radial-gradient(60% 60% at 50% 50%, rgba(255,255,255,0.12) 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.8) 100%); pointer-events: none; }
+
+/* ====== Layout utama ====== */
+.container { position: relative; min-height: 100dvh; display: grid; place-items: center; padding: 24px; }
+.card { width: min(960px, 92vw); backdrop-filter: blur(10px); background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04)); border: 1px solid rgba(255,255,255,0.18); border-radius: 24px; padding: clamp(20px, 4vw, 40px); box-shadow: 0 10px 40px rgba(0,0,0,0.35); text-align: center; }
+
+.eyebrow { letter-spacing: .3em; text-transform: uppercase; font-size: clamp(10px, 2vw, 12px); color: #ffd9f0; opacity: .9; margin-bottom: 10px; }
+
+h1 { font-size: clamp(32px, 6vw, 64px); line-height: 1.1; margin: 0; background: linear-gradient(90deg, #fff, #ffe7a3, #ffd1f4); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 3px 18px rgba(255, 181, 216, 0.25); }
+
+.subtitle { margin: 10px auto 22px; max-width: 56ch; font-size: clamp(14px, 2.4vw, 18px); color: #f4f7ff; opacity: .95; }
+
+.cta { display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 999px; padding: 14px 20px; font-weight: 700; font-size: 16px; cursor: pointer; background: #ffd24d; color: #2b1a00; box-shadow: 0 10px 24px rgba(255, 210, 77, .35); transition: transform .15s ease, box-shadow .2s ease; }
+.cta:hover { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(255, 210, 77, .45); }
+.cta:active { transform: translateY(0); }
+
+.row { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 22px; }
+@media (min-width: 760px) { .row { grid-template-columns: 1fr 1fr 1fr; } }
+
+.pill { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 14px; min-height: 74px; display: grid; place-items: center; font-weight: 600; }
+
+/* ====== Canvas Konfeti ====== */
+#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+
+/* ====== Balon mengambang ====== */
+.balloon { position: fixed; bottom: -160px; width: 56px; aspect-ratio: 1/1.2; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.9), rgba(255,255,255,.25) 40%, rgba(255,255,255,.1) 50%, rgba(255,255,255,.0) 60%), var(--c, #ff6b6b); border-radius: 50% 50% 48% 52% / 56% 56% 44% 44%; box-shadow: inset 0 -14px 22px rgba(0,0,0,.12), 0 10px 30px rgba(0,0,0,.25); animation: floatUp var(--d, 12s) linear infinite; left: var(--x, 10%); opacity: .85; z-index: -1; }
+.balloon::after { content: ""; position: absolute; bottom: -22px; left: 50%; width: 2px; height: 28px; background: rgba(255,255,255,.6); transform: translateX(-50%); }
+@keyframes floatUp { to { transform: translateY(-120vh) } }
+
+/* ====== Footer mungil ====== */
+footer { position: fixed; inset-inline: 0; bottom: 8px; text-align: center; font-size: 12px; opacity: .8; }
+
+/* ====== Popup Surat Ucapan ====== */
+dialog { border: none; border-radius: 18px; padding: 0; max-width: min(680px, 92vw); box-shadow: 0 40px 120px rgba(0,0,0,.55); background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.06)); color: #fff; }
+dialog::backdrop { background: rgba(0,0,0,.6); }
+.modal-inner { padding: 24px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; padding: 0 24px 20px; }
+.btn { border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; padding: 10px 14px; border-radius: 12px; cursor: pointer; }
+.btn:hover { background: rgba(255,255,255,.12); }
+
+/* ====== Teks ketik-efek ====== */
+.typing { border-right: 2px solid rgba(255,255,255,.8); white-space: nowrap; overflow: hidden; }
+
+  </style>
+</head>
+<body>
+  <!-- ====== Background Video ====== -->
+  <div class="bg-wrap" aria-hidden="true">
+    <!-- Ganti "background.mp4" dengan file video kamu (format .mp4). Untuk dukungan mobile, video harus muted agar auto-play. -->
+    <video id="bg-video" src="https://c.termai.cc/v88/ikOuT.mp4" autoplay muted loop playsinline></video>
+  </div>
+  <div class="overlay" aria-hidden="true"></div>  <!-- ====== Canvas Konfeti ====== --><canvas id="confetti"></canvas>
+
+  <!-- ====== Balon-balon (warna diatur via --c, durasi via --d, posisi via --x) ====== -->  <div class="balloon" style="--c:#ff6b6b; --d:14s; --x:10%"></div>
+  <div class="balloon" style="--c:#ffd93d; --d:16s; --x:26%"></div>
+  <div class="balloon" style="--c:#6bcBff; --d:18s; --x:42%"></div>
+  <div class="balloon" style="--c:#b086f7; --d:15s; --x:58%"></div>
+  <div class="balloon" style="--c:#66e0a3; --d:19s; --x:74%"></div>
+  <div class="balloon" style="--c:#ffa9d1; --d:17s; --x:86%"></div>  <!-- ====== Konten ====== -->  <main class="container">
+    <section class="card" role="group" aria-label="Kejutan Ulang Tahun Siti Nurjanah">
+      <div class="eyebrow">Kejutan Spesial</div>
+      <h1 id="title">Selamat Ulang Tahun, Siti Nurjanah! 🎂✨</h1>
+      <p class="subtitle typing" id="typing">Semoga panjang umur, sehat selalu, dan bahagia tanpa batas.</p><button id="play" class="cta" aria-label="Mulai Kejutan">
+    <span>🎉 Mulai Kejutannya</span>
+  </button>
+
+  <div class="row" aria-hidden="true">
+    <div class="pill">🎈 Banyak doa baik hari ini</div>
+    <div class="pill">💌 Ada surat kecil untukmu</div>
+    <div class="pill">🎵 Musik manis menemani</div>
+  </div>
+</section>
+
+  </main>  <footer>
+    <small>Made with ❤ untuk Siti Nurjanah • Tip: ketuk tombol untuk memutar musik & menyalakan konfeti</small>
+  </footer>  <!-- ====== Modal Surat Ucapan ====== -->  <dialog id="letter">
+    <div class="modal-inner">
+      <h3 style="margin: 0 0 10px;">Untuk Siti Nurjanah 🌷</h3>
+      <p style="margin: 0; opacity: .95;">
+        Di hari spesial ini, semoga setiap langkahmu dipenuhi cahaya kebahagiaan.
+        Terima kasih sudah menjadi pribadi yang hangat dan menginspirasi. Semoga
+        semua doa baik segera jadi nyata. Selamat ulang tahun! 🥳
+      </p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" id="closeLetter">Tutup</button>
+    </div>
+  </dialog>  <!-- ====== Audio opsional (klik tombol untuk memulai) ====== -->  <!-- Ganti "music.mp3" dengan file audio kamu (opsional). Pastikan server/hosting mengizinkan autoplay hanya setelah interaksi pengguna. --><audio id="bgm" src="music.mp3" preload="auto"></audio>
+
+  <script>
+    // ====== Ketik-efek pada subtitle ======
+    const typingEl = document.getElementById('typing');
+    const fullText = typingEl.textContent.trim();
+    typingEl.textContent = '';
+    let idx = 0;
+    function type() {
+      typingEl.textContent = fullText.slice(0, idx++);
+      if (idx <= fullText.length) requestAnimationFrame(type);
+      else typingEl.classList.remove('typing');
+    }
+    // Mulai ketik sedikit terlambat agar sinkron dengan load
+    setTimeout(() => requestAnimationFrame(type), 600);
+
+    // ====== Tombol Mulai: mainkan musik + konfeti + buka surat ======
+    const playBtn = document.getElementById('play');
+    const audioEl = document.getElementById('bgm');
+    const letter = document.getElementById('letter');
+    const closeLetter = document.getElementById('closeLetter');
+
+    playBtn.addEventListener('click', async () => {
+      // Mulai musik bila ada file
+      try { await audioEl.play(); } catch (e) { /* diam */ }
+      // Jalankan konfeti sebentar
+      startConfetti(8_000);
+      // Buka surat setelah sedikit jeda
+      setTimeout(() => letter.showModal(), 900);
+      // Getar ringan di perangkat mendukung
+      if (window.navigator?.vibrate) navigator.vibrate(40);
+    });
+    closeLetter.addEventListener('click', () => letter.close());
+
+    // ====== Konfeti sederhana (canvas) ======
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [], running = false, stopAt = 0;
+    const colors = ['#ffd24d', '#ff6b6b', '#6bcbff', '#66e0a3', '#b086f7', '#ffa9d1', '#ffffff'];
+
+    function resize() {
+      W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize); resize();
+
+    function spawn(n = 140) {
+      for (let i = 0; i < n; i++) {
+        particles.push({
+          x: Math.random() * W,
+          y: -20 + Math.random() * -H * 0.2,
+          r: 4 + Math.random() * 6,
+          c: colors[(Math.random() * colors.length) | 0],
+          v: 1.5 + Math.random() * 3.5,
+          a: Math.random() * Math.PI * 2,
+          s: 0.9 + Math.random() * 1.6,
+          tilt: Math.random() * 1.1,
+        });
+      }
+    }
+
+    function draw() {
+      if (!running) return;
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach(p => {
+        p.y += p.v; p.x += Math.sin(p.a) * p.s; p.a += 0.02; p.tilt += 0.04;
+        ctx.save();
+        ctx.translate(p.x, p.y); ctx.rotate(p.tilt);
+        ctx.fillStyle = p.c; ctx.beginPath();
+        ctx.moveTo(-p.r, -p.r); ctx.lineTo(p.r, -p.r); ctx.lineTo(p.r, p.r); ctx.lineTo(-p.r, p.r); ctx.closePath();
+        ctx.fill(); ctx.restore();
+      });
+      particles = particles.filter(p => p.y < H + 40);
+      if (Date.now() < stopAt) requestAnimationFrame(draw); else { running = false; }
+    }
+
+    function startConfetti(duration = 6000) {
+      running = true; stopAt = Date.now() + duration; particles = []; spawn(220); draw();
+      // Tambah batch setiap detik untuk efek berkelanjutan
+      const iv = setInterval(() => { if (Date.now() < stopAt) spawn(80); else clearInterval(iv); }, 950);
+    }
+
+    // ====== Fallback bila video gagal dimuat ======
+    const video = document.getElementById('bg-video');
+    video.addEventListener('error', () => {
+      // Ganti background menjadi gradien jika video error
+      document.querySelector('.overlay').style.background = 'linear-gradient(160deg, #0b0b10 0%, #1a1230 50%, #2b1747 100%)';
+    }, { once: true });
+  </script></body>
+</html>
